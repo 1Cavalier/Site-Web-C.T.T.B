@@ -1,0 +1,244 @@
+/* ============================================================
+   admin_boutique.css — Spécifique à admin/Page/textes_boutique.php
+   S'appuie sur admin_layout.css (sidebar/topbar) et admin_commun.css
+   (onglets .cr-onglets/.cr-panneau, champs .cr-champ, cartes
+   .cr-carte-groupe, aperçu .cr-apercu, modale mot de passe, toast).
+   Ici : uniquement l'éditeur d'articles (images + blocs).
+   ============================================================ */
+
+.cr-carte-article {
+  margin-bottom: var(--espace-md);
+}
+
+.ab-ligne-champs {
+  display      : flex;
+  gap          : var(--espace-sm);
+  align-items  : flex-end;
+  margin-bottom: var(--espace-sm);
+}
+
+.ab-ligne-champs .form-groupe { flex: 1; margin-bottom: 0; }
+.form-groupe--etroit { flex: 0 0 110px !important; }
+
+.form-groupe label small {
+  font-weight: 400;
+  color      : var(--gris-texte);
+  font-size  : 11px;
+}
+
+/* ---- Images ---- */
+
+
+.ab-image-slot {
+  width        : 90px;
+  height       : 90px;
+  border       : 2px dashed var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  display      : flex;
+  align-items  : center;
+  justify-content: center;
+  position     : relative;
+  cursor       : pointer;
+  background   : var(--gris-clair);
+  overflow     : hidden;
+}
+
+.ab-image-slot:not(.ab-image-slot--vide) {
+  cursor      : default;
+  border-style: solid;
+}
+
+.ab-image-slot img {
+  width     : 100%;
+  height    : 100%;
+  object-fit: contain;
+}
+
+.ab-image-plus {
+  font-size: 28px;
+  color    : var(--gris-texte);
+  opacity  : 0.5;
+}
+
+.ab-image-retirer {
+  position     : absolute;
+  top          : 2px;
+  right        : 2px;
+  width        : 20px;
+  height       : 20px;
+  border-radius: 50%;
+  background   : var(--rouge-erreur);
+  color        : var(--blanc);
+  font-size    : 14px;
+  line-height  : 18px;
+  text-align   : center;
+}
+
+/* ---- Blocs de contenu ---- */
+.ab-blocs {
+  display      : flex;
+  flex-direction: column;
+  gap          : var(--espace-sm);
+  margin-bottom: var(--espace-sm);
+}
+
+.ab-bloc {
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  overflow     : hidden;
+}
+
+.ab-bloc-entete {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  background     : var(--gris-clair);
+  padding        : 6px 10px;
+}
+
+.ab-bloc-type {
+  font-family: var(--font-sous-titre);
+  font-size  : 12px;
+  font-weight: 600;
+  color      : var(--bleu-titre);
+}
+
+.ab-bloc-btn {
+  width        : 22px;
+  height       : 22px;
+  border-radius: var(--rayon-sm);
+  background   : var(--blanc);
+  border       : 1px solid var(--gris-bordure);
+  font-size    : 12px;
+}
+
+.ab-bloc-btn:hover { background: #e8eef5; }
+.ab-bloc-btn--del:hover { background: #fee2e2; color: var(--rouge-erreur); }
+
+.ab-bloc-corps {
+  padding       : 10px;
+  display       : flex;
+  flex-direction: column;
+  gap           : 8px;
+}
+
+.ab-bloc-titre,
+.ab-bloc-corps textarea {
+  width        : 100%;
+  padding      : 8px 10px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : 13px;
+  font-family  : inherit;
+}
+
+.ab-tailles-liste {
+  display  : flex;
+  flex-wrap: wrap;
+  gap      : 6px;
+}
+
+.ab-chip {
+  display      : flex;
+  align-items  : center;
+  gap          : 4px;
+  background   : var(--gris-clair);
+  border-radius: 99px;
+  padding      : 2px 6px 2px 10px;
+}
+
+.ab-chip input {
+  border    : none;
+  background: transparent;
+  font-size : 13px;
+  width     : 50px;
+}
+
+.ab-chip button {
+  width        : 18px;
+  height       : 18px;
+  border-radius: 50%;
+  background   : var(--blanc);
+  font-size    : 12px;
+}
+
+.ab-tableau-ligne {
+  display              : grid;
+  grid-template-columns: 1fr 1fr 28px;
+  gap                  : 6px;
+}
+
+.ab-tableau-ligne input {
+  padding      : 6px 8px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : 13px;
+}
+
+.ab-tableau-ligne button {
+  background   : var(--gris-clair);
+  border-radius: var(--rayon-sm);
+}
+
+.btn-petit {
+  font-size : 12px;
+  padding   : 4px 10px;
+  align-self: flex-start;
+}
+
+.ab-ajout-bloc {
+  display  : flex;
+  gap      : var(--espace-xs);
+  flex-wrap: wrap;
+}
+
+/* ---- Lignes de paiement (texte libre + lien) ---- */
+.ab-paiement-ligne {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 6px;
+  align-items           : start;
+  padding              : 10px;
+  border               : 1px solid var(--gris-bordure);
+  border-radius        : var(--rayon-sm);
+  margin-bottom        : 8px;
+}
+
+.ab-paiement-ligne textarea,
+.ab-paiement-ligne input,
+.ab-paiement-ligne select {
+  width        : 100%;
+  padding      : 7px 9px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : 13px;
+  font-family  : inherit;
+  margin-bottom: 6px;
+}
+
+.ab-pl-lien-row {
+  display: flex;
+  gap    : 6px;
+}
+
+.ab-pl-lien-row select { flex: 1.4; }
+.ab-pl-lien-row input  { flex: 1; }
+.ab-pl-lien-row select,
+.ab-pl-lien-row input { margin-bottom: 6px; }
+
+.ab-pl-lien-url-custom {
+  border-color: var(--bleu-bouton);
+}
+
+.ab-paiement-ligne > button {
+  margin-top: 2px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  .ab-ligne-champs { flex-direction: column; align-items: stretch; }
+  .form-groupe--etroit { flex: 1 !important; }
+  .ab-pl-lien-row { flex-direction: column; }
+}

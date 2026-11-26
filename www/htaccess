@@ -1,0 +1,37 @@
+# ============================================================
+# .htaccess — CTT Brunoy (ctt-brunoy.fr)
+#
+# Fichier livré sous le nom "htaccess" (sans point) : il reste inactif en
+# local, car la redirection HTTPS ci-dessous casse WAMP (pas de certificat
+# sur localhost). Le renommer en ".htaccess" lors du dépôt sur le serveur.
+# ============================================================
+
+# --- Redirection HTTP -> HTTPS (déjà présente sur l'ancien site, conservée) ---
+RewriteEngine On
+RewriteCond %{ENV:HTTPS} !on
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- En-têtes de sécurité de base ---
+<IfModule mod_headers.c>
+  # Force HTTPS pour les visites futures (n'agit qu'une fois le HTTPS confirmé fonctionnel)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Empêche le navigateur de deviner un type de fichier différent de celui envoyé par le serveur
+  Header always set X-Content-Type-Options "nosniff"
+  # Empêche le site d'être affiché dans une <iframe> sur un autre domaine (anti-clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Limite les infos envoyées au site externe quand un lien sortant est cliqué
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Empêche l'affichage du contenu d'un dossier si index.php est absent ---
+Options -Indexes
+
+# --- Bloque l'accès direct à des fichiers sensibles s'ils traînent par erreur ---
+<FilesMatch "\.(sql|log|env|ini)$">
+  Require all denied
+</FilesMatch>
+
+# --- Bloque l'accès aux fichiers/dossiers cachés (.git, .DS_Store, etc.) ---
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

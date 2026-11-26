@@ -1,0 +1,12 @@
+/* ============================================================
+   admin_galerie_textes.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_galerie.php.
+
+   Cette page n'a que 2 champs simples (titre + intro texte) : tout
+   ce dont elle a besoin (.cr-champ, .cr-onglets, .cr-layout,
+   .cr-apercu, .cr-barre-enregistrer, boutons, modale, toast) vit
+   déjà dans admin_commun.css. Fichier volontairement vide de règles
+   pour l'instant, gardé pour respecter la convention "1 CSS par page
+   Page/textes_X.php" et pouvoir y ajouter des ajustements propres à
+   cette page sans toucher au commun.
+   ============================================================ */

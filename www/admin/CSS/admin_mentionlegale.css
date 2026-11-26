@@ -1,0 +1,37 @@
+/* ============================================================
+   admin_mentionlegale.css — Page admin Mentions légales
+   Ne redéfinit NI les boutons, NI le topbar, NI la modale, NI le
+   toast, NI les onglets, NI .cr-champ/.cr-aide : tout vient de
+   admin_layout.css / admin_commun.css, comme sur les autres pages
+   Page/*.php.
+   ============================================================ */
+
+/* ============================================================
+   Éditeur de lignes libres (hébergeur, siège social)
+   ============================================================ */
+.cr-editeur-lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cr-ligne-editable {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.cr-ligne-editable input {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   RESPONSIVE (lignes en colonne sur mobile)
+   ============================================================ */
+@media (max-width: 700px) {
+  .cr-ligne-editable {
+    grid-template-columns: 1fr;
+  }
+}

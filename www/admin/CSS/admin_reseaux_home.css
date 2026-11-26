@@ -1,0 +1,13 @@
+/* admin_reseaux_home.css — spécifique à la home Réseaux Sociaux */
+.reseaux-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .reseaux-bloc h2 {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.15rem; margin: 0 0 14px;
+  }
+  .reseaux-bloc h2 .pastille {
+      width: 12px; height: 12px; border-radius: 50%; display: inline-block;
+  }
+  .reseaux-bloc--insta h2 .pastille { background: #E1306C; }
+  .reseaux-bloc--yt h2 .pastille    { background: #FF0000; }
+  .reseaux-bloc .dashboard-cartes { grid-template-columns: 1fr; }
+  @media (max-width: 800px) { .reseaux-sections { grid-template-columns: 1fr; } }

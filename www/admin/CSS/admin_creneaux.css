@@ -1,0 +1,179 @@
+/* ============================================================
+   admin_creneaux.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_creneaux.php (tout le reste, partagé avec
+   d'autres pages admin, vit dans admin_commun.css).
+   Charger APRÈS admin_layout.css ET admin_commun.css.
+   ============================================================ */
+
+/* ============================================================
+   1. TABLEAU HORAIRES
+   ============================================================ */
+.cr-table-conteneur {
+  background   : var(--blanc);
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  overflow     : hidden;
+  overflow-x   : auto;
+}
+
+.cr-table {
+  width          : 100%;
+  border-collapse: collapse;
+  font-family    : var(--font-texte);
+  font-size      : 12px;
+  table-layout   : fixed;
+}
+
+.cr-table thead th {
+  background: var(--gris-clair);
+  text-align: left;
+  padding   : 8px 6px;
+  font-family: var(--font-sous-titre);
+  font-size : 11px;
+  color     : var(--gris-texte);
+}
+
+.cr-table tbody td {
+  padding      : 8px 6px;
+  border-top   : 1px solid var(--gris-bordure);
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+/* Colonne "Public concerné" : texte souvent long (ex. "Adultes Loisir
+   (Sans Entraînement)") — on la laisse passer à la ligne plutôt que
+   de forcer tout le tableau à s'élargir et déclencher un défilement
+   horizontal disproportionné dans la colonne d'édition (~560px). */
+.cr-table th:nth-child(3),
+.cr-table td:nth-child(3) {
+  width         : 30%;
+  white-space   : normal;
+}
+
+.cr-table th:first-child, .cr-table td:first-child,
+.cr-table th:last-child,  .cr-table td:last-child {
+  width: 28px;
+}
+
+.cr-reorder { display: flex; gap: 2px; }
+
+.cr-btn-icone {
+  background   : var(--gris-clair);
+  border       : 1px solid var(--gris-bordure);
+  border-radius: 4px;
+  width        : 24px;
+  height       : 24px;
+  font-size    : 10px;
+  cursor       : pointer;
+  line-height  : 1;
+}
+.cr-btn-icone:hover { background: var(--gris-bordure); }
+
+.cr-actions { white-space: nowrap; }
+
+/* ============================================================
+   2. CARTES ENCADRANTS
+   ============================================================ */
+.cr-cartes-encadrants {
+  display              : grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap                  : var(--espace-sm);
+}
+
+.cr-carte-encadrant {
+  background   : var(--blanc);
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  padding      : var(--espace-sm);
+  text-align   : center;
+}
+
+.cr-carte-encadrant img {
+  width        : 64px;
+  height       : 64px;
+  border-radius: 50%;
+  object-fit   : cover;
+  margin-bottom: var(--espace-xs);
+  background   : var(--gris-clair);
+}
+
+.cr-carte-encadrant-corps {
+  display       : flex;
+  flex-direction: column;
+  gap           : 2px;
+  margin-bottom : var(--espace-xs);
+}
+
+.cr-carte-encadrant-corps strong { font-family: var(--font-sous-titre); font-size: 14px; }
+.cr-carte-encadrant-corps span   { font-family: var(--font-texte); font-size: 12px; color: var(--gris-texte); }
+
+/* ============================================================
+   3. CHAMPS SPÉCIFIQUES (ligne de 2 champs, case à cocher)
+   ============================================================ */
+.cr-champ-ligne {
+  display: flex;
+  gap    : var(--espace-sm);
+}
+.cr-champ-ligne .cr-champ { flex: 1; }
+
+.cr-champ select,
+.cr-champ input[type="time"] {
+  font-family  : var(--font-texte);
+  font-size    : 14px;
+  padding      : 9px 12px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  width        : 100%;
+  box-sizing   : border-box;
+}
+
+.cr-checkbox {
+  display      : flex;
+  align-items  : center;
+  gap          : 8px;
+  font-family  : var(--font-texte);
+  font-size    : 13px;
+  margin-bottom: var(--espace-sm);
+  cursor       : pointer;
+}
+
+/* ============================================================
+   4. ZONE D'UPLOAD (photo encadrant, fichier horaires)
+   ============================================================ */
+.cr-upload-zone {
+  border       : 2px dashed var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  padding      : var(--espace-md);
+  text-align   : center;
+  cursor       : pointer;
+  font-family  : var(--font-texte);
+  font-size    : 13px;
+  color        : var(--gris-texte);
+  margin-bottom: var(--espace-sm);
+  display      : flex;
+  flex-direction: column;
+  align-items  : center;
+  gap          : var(--espace-xs);
+  transition   : border-color var(--transition), background var(--transition);
+}
+
+.cr-upload-zone img {
+  max-width : 100px;
+  max-height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ============================================================
+   5. INDICATEUR DE MODIFICATION — variantes spécifiques créneaux
+   (la règle de base .cr-ligne-modifiee vit dans admin_commun.css)
+   ============================================================ */
+.cr-table tbody tr.cr-ligne-modifiee td:first-child { border-left: 3px solid var(--orange-avertiss); }
+.cr-carte-encadrant.cr-ligne-modifiee { border-color: var(--orange-avertiss); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  .cr-champ-ligne { flex-direction: column; }
+}

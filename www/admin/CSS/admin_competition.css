@@ -1,0 +1,17 @@
+/* ============================================================
+   admin_competition.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_competition.php.
+
+   Cette page réutilise entièrement les composants communs déjà
+   définis dans admin_commun.css : .cr-onglets/.cr-onglet/.cr-panneau
+   (onglets Introduction / Tournois Annexes), .cr-champ (champs
+   simples + paragraphes numérotés), .cr-carte-groupe +
+   .cr-carte-label-row + .ed-btn-del-carte (cartes de ressources,
+   partagées avec textes_boutique.php), .cr-layout/.cr-apercu/
+   .cr-barre-enregistrer (mise en page + aperçu + barre collante).
+
+   Fichier volontairement vide de règles pour l'instant, gardé pour
+   respecter la convention "1 CSS par page Page/textes_X.php" et
+   pouvoir y ajouter des ajustements propres à cette page sans
+   toucher au commun. (Même logique que admin_calendrier_textes.css.)
+   ============================================================ */

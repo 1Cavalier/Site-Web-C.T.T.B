@@ -1,0 +1,129 @@
+/* ============================================================
+   admin_calendrier.css — UNIQUEMENT le CSS propre à
+   admin/calendrier.php (gestion des ÉVÉNEMENTS). Ne pas confondre
+   avec admin_calendrier_textes.css (titre + intro de la page
+   publique, page séparée). La modale mot de passe et les boutons
+   communs vivent dans admin_commun.css. Charger APRÈS
+   admin_layout.css ET admin_commun.css. Même squelette que
+   admin_Galerie.css (galerie photo), sans upload d'image.
+   ============================================================ */
+
+/* ============================================================
+   VERROUILLAGE DE HAUTEUR — colonne de gauche qui scrolle en
+   interne (liste d'événements potentiellement longue) avec le
+   bouton "Ajouter" toujours visible en bas. Voir admin_Galerie.css
+   pour le détail de ce piège (calc(100vh - 72px) fragile).
+   ============================================================ */
+html, body {
+  height: 100%;
+}
+
+.admin-layout {
+  height: 100vh;
+}
+
+/* ============================================================
+   LAYOUT GÉNÉRAL
+   ============================================================ */
+
+
+.evenements-liste-col,
+.evenements-form-col {
+  min-height: 0;
+}
+
+/* ============================================================
+   FILTRES DE LA LISTE (cosmétique, aucun impact BDD)
+   ============================================================ */
+
+
+/* ============================================================
+   LISTE DES ÉVÉNEMENTS
+   ============================================================ */
+.evenements-liste {
+  flex      : 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding   : 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #0004ec transparent;
+}
+.evenements-liste::-webkit-scrollbar { width: 8px; }
+.evenements-liste::-webkit-scrollbar-track { background: transparent; }
+.evenements-liste::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bleu-nav-clair);
+}
+
+/* Sans cette règle, .evt-item[hidden] (posé par le filtre JS) resterait
+   affiché malgré l'attribut natif, à cause du display:flex ci-dessous. */
+.evt-item[hidden],
+.evenements-mois-titre[hidden] {
+  display: none !important;
+}
+.evt-item:hover  { border-color: var(--bleu-nav-clair); }
+
+.evt-item-pastille {
+  width        : 12px;
+  height       : 12px;
+  border-radius: 50%;
+  flex-shrink  : 0;
+}
+
+.evt-item-info {
+  flex     : 1;
+  min-width: 0;
+  display  : flex;
+  flex-direction: column;
+  gap      : 2px;
+}
+.evt-btn-modifier *, .evt-btn-supprimer * { pointer-events: none; }
+.evt-btn-modifier:hover  { background: #dbeafe; }
+.evt-btn-supprimer:hover { background: #fee2e2; }
+.btn-ajouter-evenement:hover { background: var(--bleu-nav-fonce); }
+
+/* ============================================================
+   FORMULAIRE
+   ============================================================ */
+/* .evenements-form-col : voir admin_commun.css (mutualisé) */
+.evenements-form-vide span { font-size: 40px; }
+
+.evenements-form-vide[hidden] {
+  display: none !important;
+}
+
+.evenements-form {
+  padding: 24px;
+}
+
+/* ============================================================
+   TOUTE LA JOURNÉE (checkbox) + GRILLE DATE/HEURE
+   ============================================================ */
+.evt-checkbox-label {
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+  font-family: var(--font-sous-titre);
+  font-weight: 600;
+  font-size  : var(--taille-petit);
+  color      : var(--bleu-titre);
+  cursor     : pointer;
+}
+.evt-checkbox-label input {
+  width : 16px;
+  height: 16px;
+}
+.form-dates-grille > div {
+  display       : flex;
+  flex-direction: column;
+  gap           : var(--espace-xs);
+}
+
+/* Sans cette règle, le bloc heure resterait "display:flex" malgré
+   l'attribut [hidden] posé par le JS quand "Toute la journée" est coché
+   (même bug que .photo-bloc[hidden] en galerie). */
+#form-heure-debut-bloc[hidden],
+#form-heure-fin-bloc[hidden] {
+  display: none !important;
+}
+.evt-btn-annuler:hover { background: var(--gris-bordure); }
+.evt-btn-sauver:hover { background: #178a63; }

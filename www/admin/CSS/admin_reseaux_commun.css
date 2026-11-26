@@ -1,0 +1,93 @@
+/* ============================================================
+   admin_reseaux_commun.css
+   Styles PARTAGÉS par toutes les pages de génération d'images
+   (Réseaux Sociaux). Le spécifique de chaque page est dans son
+   propre fichier admin_reseaux_<page>.css.
+   ============================================================ */
+
+/* --- Lien retour (en-tête de chaque générateur) --- */
+.admin-retour {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-size: .85rem;
+    color: #6b7280;
+    text-decoration: none;
+}
+.admin-retour:hover { color: #b8860b; text-decoration: underline; }
+
+/* --- Bouton principal de téléchargement --- */
+.btn-mini {
+    margin-top: 6px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #b8860b;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-mini:hover { background: #a3760a; }
+.btn-mini:disabled { opacity: .5; cursor: not-allowed; }
+
+/* --- Layout générique formulaire + aperçu --- */
+.mini-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.mini-form { display: flex; flex-direction: column; gap: 15px; }
+.mini-form .champ { display: flex; flex-direction: column; gap: 6px; }
+.mini-form label,
+.mini-form legend { font-size: .85rem; font-weight: 600; }
+.mini-form input[type="text"],
+.mini-form select {
+    padding: 9px 11px;
+    border: 1px solid #cfd3da;
+    border-radius: 7px;
+    font-size: .95rem;
+    background: #fff;
+    font-family: inherit;
+}
+.mini-form input:focus,
+.mini-form select:focus {
+    outline: none;
+    border-color: #b8860b;
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, .15);
+}
+.mini-form small { font-size: .75rem; color: #6b7280; }
+
+/* --- Champs composés réutilisés --- */
+.champ-double { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.champ-pts { width: 88px; }
+.champ-groupe {
+    border: 1px solid #e2e5ea;
+    border-radius: 9px;
+    padding: 12px 14px 14px;
+    margin: 0;
+}
+.champ-groupe legend { padding: 0 6px; }
+.champ-inline {
+    display: flex; align-items: center; gap: 8px;
+    font-size: .82rem; color: #374151;
+}
+.champ-inline input { width: auto; }
+
+/* --- Zone d'aperçu (canvas) --- */
+.mini-apercu { position: sticky; top: 20px; }
+.mini-canvas-cadre {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b0f19;
+    line-height: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.mini-canvas-cadre canvas { width: 100%; height: auto; display: block; }
+.mini-note { margin: 10px 2px 0; font-size: .8rem; color: #6b7280; }
+
+@media (max-width: 900px) {
+    .mini-layout { grid-template-columns: 1fr; }
+    .mini-apercu { position: static; order: -1; }
+}

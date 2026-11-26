@@ -1,0 +1,543 @@
+/* ============================================================
+   galerie.css — Galerie Photo CTT Brunoy v2
+   Réutilise les tokens de global.css (couleurs, typo, espacements).
+   Signature de la page : badges de catégorie colorés + lightbox
+   avec navigation, cohérents avec les saisons réellement gérées
+   par le club (Tournoi / Vie du Club / Stage).
+   ============================================================ */
+
+/* ============================================================
+   0. UTILITAIRE LOCAL
+   .gal-sr-only : voir global.css §10 (mutualisé avec .cal-sr-only / .comp-sr-only)
+   ============================================================ */
+
+/* ============================================================
+   1. FOND DE PAGE — lavis doux en dégradé (pas d'image requise)
+   ============================================================ */
+.page-wrapper.page-galerie {
+  background-image  : url('../Image/Fond/Galerie.png');
+  background-repeat  : no-repeat;
+  background-size    : cover;
+  background-position: top center;
+  background-attachment: fixed;
+}
+/* background-attachment: fixed calque l'image sur la hauteur de l'ÉCRAN
+   (constante), jamais sur la hauteur totale de la page (qui grandit avec
+   le nombre de photos). Sans ça, "cover" re-scale l'image à chaque fois
+   que la page devient plus longue ou plus courte selon le nombre de
+   résultats affichés — d'où l'effet de déformation.
+   Limite connue : iOS Safari ignore "fixed" et retombe sur "scroll"
+   (dégradation silencieuse, pas de bug visible, juste l'ancien effet). */
+
+/* ============================================================
+   2. INTRO
+   .gal-intro, .gal-titre, .gal-titre::after : voir global.css §10
+   ============================================================ */
+
+
+.gal-intro-texte {
+  font-family: var(--font-texte);
+  font-size: var(--taille-texte);
+  color: var(--gris-texte);
+  line-height: 1.7;
+  letter-spacing: normal;
+  width: 76%;
+}
+
+/* ============================================================
+   3. FILTRES
+   ============================================================ */
+.gal-filtres {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-sm);
+  margin-bottom: var(--espace-lg);
+}
+
+.gal-filtres-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-sm);
+}
+
+.gal-champ {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  background: var(--blanc);
+  border: 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  padding: 10px 16px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.gal-champ:focus-within {
+  border-color: var(--bleu-nav-clair);
+  box-shadow: 0 0 0 3px rgba(123, 170, 209, 0.25);
+}
+
+.gal-champ-recherche {
+  flex: 1 1 280px;
+}
+
+.gal-icone-recherche {
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+.gal-champ-recherche input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: var(--font-texte);
+  font-size: var(--taille-texte);
+  background: transparent;
+}
+
+.gal-btn-rechercher {
+  flex-shrink: 0;
+  background: var(--bleu-bouton);
+  color: var(--blanc);
+  padding: 8px 18px;
+  border-radius: var(--rayon-sm);
+  font-family: var(--font-sous-titre);
+  font-weight: 600;
+  font-size: var(--taille-petit);
+  transition: background var(--transition);
+}
+
+.gal-btn-rechercher:hover {
+  background: var(--bleu-bouton-hover);
+}
+
+.gal-champ-select {
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+.gal-champ-select label {
+  font-family: var(--font-sous-titre);
+  font-weight: 600;
+  font-size: var(--taille-petit);
+  color: var(--bleu-titre);
+  white-space: nowrap;
+}
+
+.gal-champ-select select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-texte);
+  font-size: var(--taille-petit);
+  color: var(--noir-texte);
+}
+
+.gal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gris-bordure);
+  background: var(--blanc);
+  font-family: var(--font-sous-titre);
+  font-weight: 600;
+  font-size: var(--taille-petit);
+  color: var(--gris-texte);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.gal-pill:hover {
+  transform: translateY(-1px);
+}
+
+.gal-pill.is-active {
+  background: var(--bleu-titre);
+  border-color: var(--bleu-titre);
+  color: var(--blanc);
+}
+
+.gal-pill-tournoi.is-active   { background: var(--orange-avertiss); border-color: var(--orange-avertiss); }
+.gal-pill-vie-club.is-active  { background: var(--vert-succes);     border-color: var(--vert-succes); }
+.gal-pill-stage.is-active     { background: var(--bleu-bouton);     border-color: var(--bleu-bouton); }
+
+/* ============================================================
+   4. RÉSULTATS — compteur / état vide
+   ============================================================ */
+.gal-compteur {
+  font-family: var(--font-sous-titre);
+  font-size: var(--taille-petit);
+  color: var(--gris-texte);
+  margin-bottom: var(--espace-md);
+}
+
+.gal-vide {
+  text-align: center;
+  padding: var(--espace-xl) var(--espace-sm);
+  color: var(--gris-texte);
+  font-family: var(--font-texte);
+  background: var(--gris-clair);
+  border-radius: var(--rayon-md);
+}
+
+/* ============================================================
+   5. GROUPES PAR SAISON
+   ============================================================ */
+.gal-saison {
+  margin-bottom: var(--espace-xl);
+}
+
+.gal-saison-entete {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-sm);
+  margin-bottom: var(--espace-md);
+}
+
+.gal-saison-titre {
+  font-family: var(--font-section);
+  font-size: var(--taille-h3);
+  color: var(--bleu-titre);
+  white-space: nowrap;
+}
+
+.gal-saison-trait {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--bleu-nav-clair), transparent);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   6. GRILLE DE PHOTOS
+   ============================================================ */
+.gal-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--espace-sm);
+}
+
+.gal-carte {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rayon-md);
+  overflow: hidden;
+  box-shadow: var(--ombre-carte);
+  background: var(--gris-clair);
+  display: block;
+  width: 100%;
+  text-align: left;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Le display: block ci-dessus court-circuite l'attribut natif [hidden]
+   posé par galerie.js (même spécificité, mais notre propre feuille de
+   style passe après celle du navigateur dans la cascade). Sans cette
+   règle, une carte filtrée reste visible même si hidden="true". */
+.gal-carte[hidden] {
+  display: none !important;
+}
+
+.gal-carte:hover,
+.gal-carte:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(3, 44, 100, 0.18);
+}
+
+.gal-carte img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gal-carte:hover img,
+.gal-carte:focus-visible img {
+  transform: scale(1.06);
+}
+
+.gal-carte-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 28px var(--espace-sm) var(--espace-xs);
+  background: linear-gradient(180deg, transparent, rgba(3, 15, 33, 0.82));
+}
+
+.gal-carte-badge {
+  font-family: var(--font-sous-titre);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blanc);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.gal-badge-tournoi  { background: var(--orange-avertiss); }
+.gal-badge-vie-club { background: var(--vert-succes); }
+.gal-badge-stage    { background: var(--bleu-bouton); }
+.gal-badge-autre    { background: var(--gris-texte); }
+
+.gal-carte-titre {
+  font-family: var(--font-sous-titre);
+  font-weight: 600;
+  font-size: var(--taille-petit);
+  color: var(--blanc);
+  line-height: 1.3;
+}
+
+.gal-carte-loupe {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.gal-carte:hover .gal-carte-loupe,
+.gal-carte:focus-visible .gal-carte-loupe {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================================================
+   7bis. PAGINATION
+   ============================================================ */
+.gal-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-md);
+  margin-top: var(--espace-lg);
+  padding-top: var(--espace-md);
+  border-top: 1px solid var(--gris-bordure);
+}
+
+.gal-pagination-lien {
+  display: inline-block;
+  font-family: var(--font-sous-titre);
+  font-weight: 600;
+  font-size: var(--taille-petit);
+  color: var(--bleu-bouton);
+  padding: 8px 18px;
+  border-radius: var(--rayon-sm);
+  border: 1px solid var(--gris-bordure);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.gal-pagination-lien:hover {
+  background: var(--gris-clair);
+  border-color: var(--bleu-nav-clair);
+}
+
+.gal-pagination-lien.is-desactive {
+  color: var(--gris-texte);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.gal-pagination-etat {
+  font-family: var(--font-texte);
+  font-size: var(--taille-petit);
+  color: var(--gris-texte);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   7. LIGHTBOX
+   ============================================================ */
+.gal-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espace-sm);
+}
+
+.gal-lightbox[hidden] { display: none; }
+
+.gal-lightbox-fond {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 15, 33, 0.86);
+  backdrop-filter: blur(2px);
+}
+
+.gal-lightbox-boite {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 880px;
+  max-height: 90vh;
+  background: var(--blanc);
+  border-radius: var(--rayon-lg);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.gal-lightbox-figure {
+  margin: 0;
+}
+
+.gal-lightbox-image {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  background: #000;
+  display: block;
+}
+
+.gal-lightbox-info {
+  padding: var(--espace-md) var(--espace-lg) var(--espace-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gal-lightbox-badge {
+  align-self: flex-start;
+  font-family: var(--font-sous-titre);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blanc);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--bleu-titre);
+}
+
+.gal-lightbox-titre {
+  font-family: var(--font-sous-titre);
+  font-size: var(--taille-h3);
+  color: var(--bleu-titre);
+}
+
+.gal-lightbox-desc {
+  font-family: var(--font-texte);
+  color: var(--gris-texte);
+  line-height: 1.7;
+}
+
+.gal-lightbox-telecharger {
+  align-self: flex-start;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--rayon-sm);
+  background: var(--bleu-bouton);
+  color: var(--blanc);
+  font-family: var(--font-sous-titre);
+  font-weight: 600;
+  font-size: var(--taille-petit);
+  transition: background var(--transition);
+}
+
+.gal-lightbox-telecharger:hover {
+  background: var(--bleu-bouton-hover);
+}
+
+.gal-lightbox-fermer {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gal-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bleu-titre);
+}
+
+.gal-lightbox-prec { left: 14px; }
+.gal-lightbox-suiv { right: 14px; }
+
+.gal-lightbox-nav:hover,
+.gal-lightbox-fermer:hover {
+  background: var(--blanc);
+}
+
+/* ============================================================
+   8. RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .gal-filtres-ligne {
+    flex-direction: column;
+  }
+
+  /* En colonne, une flex-basis de 280px (héritée de la règle desktop)
+     s'applique à la HAUTEUR et non plus à la largeur : d'où le bloc
+     démesuré. On repasse ce champ en largeur pleine, hauteur naturelle. */
+  .gal-champ-recherche {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .gal-champ-select {
+    justify-content: space-between;
+  }
+
+  .gal-grille {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--espace-xs);
+  }
+
+  .gal-lightbox-nav {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ============================================================
+   9. ACCESSIBILITÉ — respect des préférences de mouvement réduit
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .gal-carte, .gal-carte img, .gal-carte-loupe, .gal-pill {
+    transition: none !important;
+  }
+}

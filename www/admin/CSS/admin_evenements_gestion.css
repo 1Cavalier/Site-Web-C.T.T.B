@@ -1,0 +1,70 @@
+/* ============================================================
+   admin_evenements_gestion.css — UNIQUEMENT le CSS propre à
+   admin/evenements.php (gestion des ACTUALITÉS / table `annonces`).
+   Calqué sur admin_sponsors.css. Charger APRÈS admin_layout.css
+   ET admin_commun.css.
+
+   NB : à ne pas confondre avec admin_evenements.css, qui habille
+   admin/Page/textes_evenements.php (texte de la page).
+   ============================================================ */
+
+.annonces-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap    : var(--espace-md);
+  height : calc(100vh - 72px);
+  overflow: hidden;
+  padding: 20px !important;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   COLONNE LISTE
+   .annonces-liste (base) : voir admin_commun.css (mutualisé)
+   ============================================================ */
+
+.annonces-liste::-webkit-scrollbar { width: 8px; }
+.annonces-liste::-webkit-scrollbar-thumb:hover { background: var(--bleu-nav-clair); }
+.annonce-item:hover  { border-color: var(--bleu-nav-clair); }
+.an-btn-modifier *, .an-btn-supprimer * { pointer-events: none; }
+.an-btn-modifier:hover  { background: #dbeafe; }
+.an-btn-supprimer:hover { background: #fee2e2; }
+.btn-ajouter-annonce:hover { background: var(--bleu-nav-fonce); }
+
+/* ============================================================
+   COLONNE FORMULAIRE
+   ============================================================ */
+
+.annonces-form-vide[hidden] { display: none; }
+.annonces-form-vide span { font-size: 40px; }
+
+.annonces-form { padding: 24px; }
+.an-btn-annuler:hover { background: var(--gris-bordure); }
+.an-btn-sauver:hover { background: #178a63; }
+
+/* ============================================================
+   BLOCS DE CONTENU (texte / tableau / lien), ordre libre
+   ============================================================ */
+
+.bloc-lien-libelle { margin-bottom: 0; }
+.btn-retirer-ligne:hover, .bloc-retirer:hover { background: #fee2e2; }
+.btn-ajouter-ligne:hover { background: #f0f7ff; }
+
+/* Sélecteur "+ Nouvelle partie" : texte / tableau / lien */
+
+.btn-choix-bloc:hover { background: #eef5ff; }
+
+/* ============================================================
+   TABLEAU (à l'intérieur d'un bloc-carte de type tableau)
+   ============================================================ */
+
+
+.tableau-apercu { overflow-x: auto; }
+
+/* ============================================================
+   UPLOAD IMAGE ANNONCE
+   ============================================================ */
+
+.image-upload-statut--ok  { color: var(--vert-succes); }
+.image-upload-statut--err { color: var(--rouge-erreur); }
+.btn-retirer-image:hover { background: #fee2e2; }

@@ -1,0 +1,29 @@
+/* admin_reseaux_resultat_rencontre.css — spécifique Résultat rencontre */
+.rr-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; align-items: start; }
+.rr-form { display: flex; flex-direction: column; gap: 15px; }
+.rr-form .champ { display: flex; flex-direction: column; gap: 6px; }
+.rr-form label { font-size: .85rem; font-weight: 600; }
+.rr-form select, .rr-form input[type=text] {
+      padding: 9px 11px; border: 1px solid #cfd3da; border-radius: 7px; font-size: .95rem; background:#fff; font-family:inherit;
+  }
+.rr-lignes { display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+.rr-ligne {
+      display:grid; grid-template-columns: 46px 1fr auto; gap:8px; align-items:center;
+      border:1px solid #e2e5ea; border-radius:8px; padding:8px 10px; font-size:.85rem; background:#fff;
+  }
+.rr-ligne .rr-info { line-height:1.3; }
+.rr-ligne .rr-info strong { display:block; }
+.rr-ligne .rr-info span { color:#6b7280; }
+.rr-pastille-coul { width:14px; height:14px; border-radius:50%; }
+.rr-mf { display:flex; gap:4px; }
+.rr-mf button {
+      border:1px solid #cfd3da; background:#f3f4f6; border-radius:6px; padding:4px 9px;
+      font-size:.8rem; cursor:pointer; font-weight:600;
+  }
+.rr-mf button.actif { background:#2563eb; color:#fff; border-color:#2563eb; }
+.rr-vide { color:#6b7280; font-size:.9rem; padding:14px; text-align:center; border:1px dashed #d3d7de; border-radius:8px; }
+.rr-apercu { position: sticky; top: 20px; }
+.rr-canvas-cadre { border-radius:10px; overflow:hidden; background:#0b0f19; line-height:0; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+#rr-canvas { width:100%; height:auto; display:block; }
+.rr-note { margin:10px 2px 0; font-size:.8rem; color:#6b7280; }
+.rr-apercu { position:static; order:-1; }

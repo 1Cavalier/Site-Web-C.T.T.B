@@ -1,0 +1,100 @@
+/* ============================================================
+   admin_contact.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_contact.php. Les boutons (admin-btn-primaire/
+   secondaire/danger), onglets, champs, modale et aperçu partagés
+   vivent dans admin_commun.css. Charger APRÈS admin_layout.css
+   ET admin_commun.css.
+   ============================================================ */
+
+/* ============================================================
+   1. SOUS-TITRES DE GROUPE (Adresse / Bureau / Secrétaire / Réseaux)
+   ============================================================ */
+.cr-sous-titre {
+  font-family  : var(--font-sous-titre);
+  font-size    : 15px;
+  font-weight  : 700;
+  color        : var(--bleu-titre);
+  margin-top   : var(--espace-lg);
+  margin-bottom: var(--espace-sm);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gris-bordure);
+}
+
+.cr-panneau > .cr-sous-titre:first-child {
+  margin-top: 0;
+}
+
+.cr-aide {
+  font-size  : 12px;
+  color      : var(--gris-texte);
+  margin     : var(--espace-xs) 0 var(--espace-sm);
+}
+
+.cr-aide code {
+  background   : var(--gris-clair);
+  padding      : 1px 5px;
+  border-radius: 4px;
+  font-size    : 11px;
+}
+
+/* ============================================================
+   2. ÉDITEUR DE LIGNES GÉNÉRIQUE (Adresse / Bureau / Secrétaire)
+   ============================================================ */
+.cr-lignes-liste {
+  display       : flex;
+  flex-direction: column;
+  gap           : 8px;
+  margin-bottom : var(--espace-xs);
+}
+
+.cr-ligne-item {
+  display              : grid;
+  grid-template-columns: 1fr auto;
+  gap                  : 8px;
+  align-items          : center;
+}
+
+.cr-ligne-item input {
+  padding      : 8px 10px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : 13px;
+  font-family  : var(--font-texte);
+  width        : 100%;
+}
+
+.cr-lignes-actions {
+  display      : flex;
+  gap          : 10px;
+  align-items  : center;
+  margin-bottom: var(--espace-sm);
+  flex-wrap    : wrap;
+}
+
+/* ============================================================
+   3. ÉDITEUR DE RÉSEAUX SOCIAUX (liste dynamique)
+   ============================================================ */
+.cr-reseaux-liste {
+  display       : flex;
+  flex-direction: column;
+  gap           : 8px;
+  margin-bottom : var(--espace-xs);
+}
+
+.cr-reseau-ligne {
+  display              : grid;
+  grid-template-columns: 1fr;
+  gap                  : 6px;
+  align-items          : center;
+  padding-bottom       : var(--espace-xs);
+  border-bottom        : 1px solid var(--gris-bordure);
+}
+
+.cr-reseau-ligne input {
+  padding      : 8px 10px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : 13px;
+  font-family  : var(--font-texte);
+  width        : 100%;
+}

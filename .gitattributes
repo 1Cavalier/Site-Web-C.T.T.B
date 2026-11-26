@@ -1,0 +1,17 @@
+# Normalisation des fins de ligne (projet développé sous Windows / WAMP)
+* text=auto
+*.php  text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.sql  text eol=lf
+*.md   text eol=lf
+htaccess text eol=lf
+
+# Binaires
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.avif binary
+*.webp binary
+*.pdf  binary

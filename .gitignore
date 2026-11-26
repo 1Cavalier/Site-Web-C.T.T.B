@@ -1,0 +1,61 @@
+# ============================================================
+#  .gitignore — site CTT Brunoy
+# ============================================================
+
+# --- Contenus téléversés depuis l'administration ---------------
+# Photos d'articles, de la galerie et des annonces, logos des sponsors,
+# photos des encadrants, documents du club : contenus privés, gérés en
+# production uniquement, jamais publiés dans le dépôt. Les dossiers sont
+# conservés vides (.gitkeep) car l'admin y écrit.
+www/metadonnee/Image/Article/*
+!www/metadonnee/Image/Article/Categorie/
+www/metadonnee/Image/Galerie/*
+!www/metadonnee/Image/Galerie/.gitkeep
+www/metadonnee/Image/Annonces/*
+!www/metadonnee/Image/Annonces/.gitkeep
+
+# Icones/ reçoit aussi les logos des sponsors : seules les icônes du site
+# sont suivies.
+www/metadonnee/Image/Icones/*
+!www/metadonnee/Image/Icones/Carte.png
+!www/metadonnee/Image/Icones/Contact.png
+!www/metadonnee/Image/Icones/Icone_Fleche.png
+!www/metadonnee/Image/Icones/Icone_Raquette.png
+!www/metadonnee/Image/Icones/Icone_Trophee.png
+!www/metadonnee/Image/Icones/Reseau.png
+!www/metadonnee/Image/Icones/Telephone.png
+!www/metadonnee/Image/Icones/facebook.png
+!www/metadonnee/Image/Icones/instagram.png
+!www/metadonnee/Image/Icones/youtube.png
+
+# Officiels/ reçoit les photos d'encadrants, le fichier des horaires, les
+# PDF et les visuels de la boutique : seuls les visuels du site sont suivis.
+www/metadonnee/Image/Officiels/*
+!www/metadonnee/Image/Officiels/Logo*.png
+!www/metadonnee/Image/Officiels/apple-touch-icon.png
+!www/metadonnee/Image/Officiels/og-1200x630.png
+!www/metadonnee/Image/Officiels/Encadrants.png
+!www/metadonnee/Image/Officiels/Table.png
+!www/metadonnee/Image/Officiels/Boutique/
+www/metadonnee/Image/Officiels/Boutique/*
+!www/metadonnee/Image/Officiels/Boutique/.gitkeep
+
+# --- Configuration et données -----------------------------------
+# Copie locale de config.php remplie avec les vrais identifiants.
+www/config.local.php
+config.prod.php
+# Exports de base (données réelles) : seul le schéma est publié.
+database/*.sql
+!database/schema.sql
+*.sql.gz
+.htaccess.local
+
+# --- Système / éditeurs ---------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak

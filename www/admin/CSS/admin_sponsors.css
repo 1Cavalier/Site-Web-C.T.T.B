@@ -1,0 +1,92 @@
+/* ============================================================
+   admin_sponsors.css — UNIQUEMENT le CSS propre à
+   admin/sponsors.php (la modale mot de passe commune vit
+   maintenant dans admin_commun.css, partagée par toutes les
+   pages admin qui écrivent en base).
+   Charger APRÈS admin_layout.css ET admin_commun.css.
+   ============================================================ */
+
+/* ============================================================
+   SPONSORS PAGE
+   ============================================================ */
+.sponsors-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap    : var(--espace-md);
+  height : calc(100vh - 72px);
+  overflow: hidden;
+  padding: 20px !important;
+  box-sizing: border-box;
+}
+
+.sponsors-liste {
+  flex      : 1;
+  overflow-y: auto;
+  padding   : 8px;
+}
+.sponsor-item:hover        { border-color: var(--bleu-nav-clair); }
+
+.sponsor-item-logo {
+  width        : 44px;
+  height       : 44px;
+  border-radius: 6px;
+  overflow     : hidden;
+  flex-shrink  : 0;
+  background   : var(--gris-clair);
+  display      : flex;
+  align-items  : center;
+  justify-content: center;
+}
+.sponsor-item-logo img { width:100%; height:100%; object-fit:contain; }
+.sponsor-item-logo-vide { font-size:20px; color:var(--gris-texte); }
+.sponsor-item-info strong {
+  display    : block;
+  font-family: var(--font-sous-titre);
+  font-size  : 13px;
+  font-weight: 700;
+  color      : var(--bleu-titre);
+  white-space: nowrap;
+  overflow   : hidden;
+  text-overflow: ellipsis;
+}
+
+/* Empêche l'emoji enfant de capturer le clic */
+.sp-btn-modifier *,
+.sp-btn-supprimer * {
+  pointer-events: none;
+}
+.sp-btn-modifier:hover  { background: #dbeafe; }
+.sp-btn-supprimer:hover { background: #fee2e2; }
+.btn-ajouter-sponsor:hover { background: var(--bleu-nav-fonce); }
+
+/* .sponsors-form-col : voir admin_commun.css (mutualisé) */
+
+.sponsors-form {
+  padding: 24px;
+}
+.sp-btn-annuler:hover { background: var(--gris-bordure); }
+.sp-btn-sauver:hover { background: #178a63; }
+
+/* ============================================================
+   UPLOAD LOGO SPONSOR
+   ============================================================ */
+
+
+/* Image affichée directement dans la zone, sans cadre supplémentaire */
+.logo-upload-img {
+  max-width : 100%;
+  max-height: 100%;
+  width     : auto;
+  height    : auto;
+  object-fit: contain;
+}
+.logo-upload-statut--ok  { color: var(--vert-succes); }
+.logo-upload-statut--err { color: var(--rouge-erreur); }
+
+/* ============================================================
+   (Le bloc "Sélectionnez un sponsor" masqué par .mode-edition a été
+   retiré du HTML ; la classe .mode-edition reste posée par sponsors.js
+   mais n'a plus d'effet visuel — inoffensif, pas de règle CSS à garder ici.)
+   ============================================================ */
+
+.sponsor-item { cursor: pointer; }

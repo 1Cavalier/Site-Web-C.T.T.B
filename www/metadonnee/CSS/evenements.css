@@ -1,0 +1,314 @@
+/* ============================================================
+   evenements.css — CTT Brunoy v2
+   Page Événements : bloc "Dernières actualités"
+   (le bloc "Nos articles" aura sa propre section ajoutée plus tard)
+   ============================================================ */
+
+/* ============================================================
+   1. INTRO DE PAGE
+   .evenements-intro, .evenements-titre et .evenements-titre::after :
+   voir global.css §10 (composants partagés entre pages)
+   ============================================================ */
+
+.evenements-texte-intro {
+  margin     : var(--espace-md) auto 0;
+  color      : var(--gris-texte);
+}
+
+/* ============================================================
+   2. SECTION ANNONCES — layout 2 colonnes
+   ============================================================ */
+.annonces-section {
+  display        : grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap            : var(--espace-lg);
+  align-items    : start;
+  padding-bottom : var(--espace-xl);
+}
+
+.containere{
+  background-image: url('../Image/Fond/Evenement.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 20px;
+  padding-bottom: 100px;
+}
+
+@media (max-width: 860px) {
+  .annonces-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Colonne liste --- */
+.annonces-liste-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  gap            : var(--espace-sm);
+  margin-bottom  : var(--espace-sm);
+  flex-wrap      : wrap;
+}
+
+.annonces-liste-header h2 {
+  font-family: var(--font-sous-titre);
+  font-size  : 1.15rem;
+  color      : var(--noir-texte);
+}
+
+#annonces-filtre-categorie {
+  padding      : 8px 12px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : var(--taille-petit);
+  background   : var(--blanc);
+  color        : var(--noir-texte);
+}
+
+#annonces-filtre-categorie:focus-visible {
+  outline: 3px solid var(--bleu-nav-clair);
+  outline-offset: 2px;
+}
+
+.annonces-liste {
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  background   : var(--blanc);
+  /* Hauteur calée sur 4 items (chaque item ~72px avec le padding actuel)
+     + scroll pour le reste : garde la liste toujours visible sans pousser
+     le panneau de droite, tout en montrant qu'il y a plus à voir. */
+  max-height   : 288px;
+  overflow-y   : auto;
+}
+
+/* Scrollbar discrète mais visible (indice qu'il y a plus d'annonces) */
+.annonces-liste::-webkit-scrollbar {
+  width: 8px;
+}
+.annonces-liste::-webkit-scrollbar-thumb {
+  background   : var(--gris-bordure);
+  border-radius: 4px;
+}
+.annonces-liste::-webkit-scrollbar-thumb:hover {
+  background: var(--bleu-nav-clair);
+}
+
+.annonces-vide {
+  padding: var(--espace-md);
+  color  : var(--gris-texte);
+  text-align: center;
+}
+
+.annonce-item {
+  display        : flex;
+  flex-direction : column;
+  align-items    : flex-start;
+  gap            : 6px;
+  width          : 100%;
+  padding        : var(--espace-sm) var(--espace-md);
+  text-align     : left;
+  border-bottom  : 1px solid var(--gris-bordure);
+  background     : var(--blanc);
+  transition     : background var(--transition);
+}
+
+.annonce-item:last-child {
+  border-bottom: none;
+}
+
+.annonce-item:hover {
+  background: var(--gris-clair);
+}
+
+.annonce-item.active {
+  background: #eef4fb;
+}
+
+.annonce-item.annonce-item--masquee {
+  display: none;
+}
+
+.annonce-titre {
+  font-family: var(--font-texte);
+  font-weight: 600;
+  font-size  : var(--taille-texte);
+  color      : var(--noir-texte);
+  white-space: nowrap;
+  overflow   : hidden;
+  text-overflow: ellipsis;
+  max-width  : 100%;
+}
+
+.annonce-badge {
+  display        : inline-block;
+  padding        : 3px 10px;
+  border-radius  : 999px;
+  font-family    : var(--font-sous-titre);
+  font-size      : 12px;
+  font-weight    : 600;
+  white-space    : nowrap;
+}
+
+/* --- Colonne détail --- */
+.annonces-detail-col {
+  padding: var(--espace-sm) 0;
+}
+
+.annonce-detail-badge {
+  display      : inline-block;
+  padding      : 4px 12px;
+  border-radius: 999px;
+  font-family  : var(--font-sous-titre);
+  font-size    : 13px;
+  font-weight  : 600;
+  margin-bottom: var(--espace-sm);
+}
+
+/* .annonce-detail-titre : voir global.css §10 (mutualisé avec .creneaux-soustitre) */
+
+.annonce-detail-image {
+  width        : 100%;
+  max-width    : 480px;
+  border-radius: var(--rayon-md);
+  margin-bottom: var(--espace-sm);
+  display      : block;
+}
+
+.annonce-detail-contenu p {
+  margin-bottom: var(--espace-sm);
+  color        : var(--noir-texte);
+}
+
+.annonce-detail-tableau-wrap {
+  overflow-x   : auto;
+  margin-bottom: var(--espace-sm);
+}
+.annonce-detail-tableau {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--taille-petit);
+}
+.annonce-detail-tableau td {
+  border : 1px solid var(--gris-bordure);
+  padding: 6px 10px;
+}
+.annonce-detail-tableau tr:first-child td {
+  background : var(--gris-clair);
+  font-weight: 600;
+  color      : var(--bleu-titre);
+}
+
+.annonce-detail-lien {
+  display      : inline-block;
+  margin-top   : var(--espace-xs);
+}
+
+/* ============================================================
+   3. SECTION "NOS ARTICLES" — grille de cartes
+   ============================================================ */
+.articles-section {
+  padding-bottom: var(--espace-xl);
+}
+
+.articles-header {
+  display        : flex;
+  align-items    : flex-start;
+  justify-content: space-between;
+  gap            : var(--espace-md);
+  margin-bottom  : var(--espace-md);
+  flex-wrap      : wrap;
+}
+
+.articles-header-texte {
+  flex: 1;
+  min-width: 240px;
+}
+
+.articles-header h2 {
+  font-family: var(--font-sous-titre);
+  font-size  : 1.15rem;
+  color      : var(--noir-texte);
+}
+
+.articles-texte-intro {
+  max-width : 720px;
+  margin-top: var(--espace-xs);
+  color     : var(--gris-texte);
+}
+
+#articles-filtre-categorie {
+  padding      : 8px 12px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : var(--taille-petit);
+  background   : var(--blanc);
+  color        : var(--noir-texte);
+  flex-shrink  : 0;
+}
+
+#articles-filtre-categorie:focus-visible {
+  outline: 3px solid var(--bleu-nav-clair);
+  outline-offset: 2px;
+}
+
+.articles-vide {
+  color: var(--gris-texte);
+}
+
+.articles-grille {
+  display              : grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap                  : var(--espace-md);
+}
+
+.article-carte {
+  display       : flex;
+  flex-direction: column;
+  border        : 1px solid var(--gris-bordure);
+  border-radius : var(--rayon-md);
+  overflow      : hidden;
+  background    : var(--blanc);
+  box-shadow    : var(--ombre-carte);
+  transition    : transform var(--transition);
+}
+
+.article-carte:hover {
+  transform: translateY(-3px);
+}
+
+.article-carte-image {
+  width     : 100%;
+  height    : 170px;
+  object-fit: cover;
+  display   : block;
+}
+
+.article-carte-corps {
+  display       : flex;
+  flex-direction: column;
+  align-items   : flex-start;
+  gap           : var(--espace-xs);
+  padding       : var(--espace-md);
+  flex          : 1;
+}
+
+.article-carte-titre {
+  font-family: var(--font-sous-titre);
+  font-size  : 1.05rem;
+  color      : var(--noir-texte);
+}
+
+.article-carte-sous-titre {
+  font-size  : var(--taille-petit);
+  color      : var(--gris-texte);
+  flex       : 1;
+}
+
+.article-carte-corps .btn {
+  margin-top: var(--espace-xs);
+}
+
+.articles-voir-plus {
+  display : block;
+  margin  : var(--espace-md) auto 0;
+}

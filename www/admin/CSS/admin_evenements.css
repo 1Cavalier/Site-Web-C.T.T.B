@@ -1,0 +1,16 @@
+/* ============================================================
+   admin_evenements.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_evenements.php.
+
+   NB : à ne pas confondre avec admin_evenements_gestion.css, qui
+   habille admin/evenements.php (gestion des actualités, table
+   `annonces`) — deux pages distinctes, volontairement séparées.
+
+   Cette page n'a que 3 champs simples (titre + intro + intro "Nos
+   articles") : tout ce dont elle a besoin (.cr-champ, .cr-onglets,
+   .cr-layout, .cr-apercu, .cr-barre-enregistrer, boutons, modale,
+   toast) vit déjà dans admin_commun.css. Fichier volontairement vide
+   de règles pour l'instant, gardé pour respecter la convention
+   "1 CSS par page Page/textes_X.php" et pouvoir y ajouter des
+   ajustements propres à cette page sans toucher au commun.
+   ============================================================ */

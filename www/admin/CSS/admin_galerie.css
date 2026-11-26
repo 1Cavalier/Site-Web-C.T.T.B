@@ -1,0 +1,257 @@
+/* ============================================================
+   admin_galerie.css — UNIQUEMENT le CSS propre à admin/galerie.php
+   (gestion des PHOTOS). Ne pas confondre avec admin_galerie_textes.css
+   (titre + intro de la page publique, page séparée).
+   La modale mot de passe et les boutons communs vivent dans
+   admin_commun.css. Charger APRÈS admin_layout.css ET admin_commun.css.
+   ============================================================ */
+
+/* ============================================================
+   VERROUILLAGE DE HAUTEUR — cette page a besoin d'une colonne de
+   gauche qui scrolle en interne (liste de photos potentiellement
+   longue) avec le bouton "Ajouter" toujours visible en bas. Les
+   autres pages admin scrollent normalement (page entière) ; celle-ci
+   a besoin d'un vrai calage sur la hauteur de l'écran, du haut en
+   bas de la chaîne de parents (.admin-layout > .admin-main >
+   .admin-content > .photos-layout). On surcharge ICI, jamais dans
+   admin_layout.css (partagé par toutes les pages) : ce fichier n'est
+   chargé QUE par admin/galerie.php, donc aucun risque pour les autres.
+   Avant, .photos-layout utilisait height: calc(100vh - 72px), qui
+   suppose une topbar EXACTEMENT à 72px — au moindre écart réel (bordure,
+   ombre, padding), la page entière dépassait 100vh et scrollait au lieu
+   de la colonne, empêchant tout scroll interne et masquant le bouton.
+   ============================================================ */
+html, body {
+  height: 100%;
+}
+
+.admin-layout {
+  height: 100vh;
+}
+
+/* ============================================================
+   LAYOUT GÉNÉRAL (identique au principe de admin_sponsors.css)
+   ============================================================ */
+.photos-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap    : var(--espace-md);
+  flex      : 1;    /* occupe tout l'espace restant sous la topbar, quelle
+                       que soit sa hauteur réelle — plus de calc() fragile */
+  min-height: 0;
+  overflow: hidden;
+  padding: 20px !important;
+  box-sizing: border-box;
+}
+/* Indispensable : sans grid-template-rows, la ligne implicite se
+   dimensionne sur son CONTENU (pas sur la hauteur du conteneur) — les
+   colonnes grandissaient avec le nombre de photos au lieu de rester
+   bloquées à l'écran, empêchant .photos-liste de scroller elle-même. */
+
+.photos-liste-col,
+.photos-form-col {
+  min-height: 0; /* les enfants de grille ont min-height:auto par défaut,
+                    ce qui les empêche de rétrécir sous leur contenu —
+                    même piège que min-height:0 sur les enfants flex. */
+}
+
+/* ============================================================
+   FILTRES DE LA LISTE (cosmétique, aucun impact BDD)
+   ============================================================ */
+
+
+/* ============================================================
+   LISTE DES PHOTOS
+   ============================================================ */
+.photos-liste {
+  flex      : 1;
+  min-height: 0; /* indispensable : sans ça, un enfant flex ne peut jamais
+                    rétrécir sous la hauteur de son contenu, et overflow-y:auto
+                    ne se déclenche donc jamais — la liste pousse le bouton
+                    "Ajouter" (et tout le reste) hors de la colonne au lieu
+                    de scroller elle-même. */
+  overflow-y: auto;
+  padding   : 8px;
+}
+
+/* Scrollbar visible et fine, cohérente avec la charte (au lieu de la
+   scrollbar système parfois invisible/quasi invisible selon l'OS) */
+.photos-liste {
+  scrollbar-width: thin;
+  scrollbar-color: #0004ec transparent;
+}
+.photos-liste::-webkit-scrollbar {
+  width: 8px;
+}
+.photos-liste::-webkit-scrollbar-track {
+  background: transparent;
+}
+.photos-liste::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bleu-nav-clair);
+}
+
+/* Sans cette règle, .photo-item[hidden] (posé par le filtre JS) resterait
+   affiché malgré l'attribut natif, à cause du display:flex ci-dessous
+   (même bug que .gal-carte sur la page publique — cf. galerie.css). */
+.photo-item[hidden],
+.photos-saison-titre[hidden] {
+  display: none !important;
+}
+.photo-item:hover  { border-color: var(--bleu-nav-clair); }
+
+.photo-item-thumb {
+  width        : 44px;
+  height       : 44px;
+  border-radius: 6px;
+  overflow     : hidden;
+  flex-shrink  : 0;
+  background   : var(--gris-clair);
+}
+.photo-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.photo-item-info {
+  flex     : 1;
+  min-width: 0;
+  display  : flex;
+  flex-direction: column;
+  gap      : 3px;
+}
+
+.photo-badge {
+  align-self   : flex-start;
+  display      : inline-block;
+  font-size    : 10px;
+  font-weight  : 700;
+  color        : var(--blanc);
+  padding      : 1px 8px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.photo-badge--tournoi  { background: var(--orange-avertiss); }
+.photo-badge--vie-club { background: var(--vert-succes); }
+.photo-badge--stage    { background: var(--bleu-bouton); }
+.ph-btn-modifier *, .ph-btn-supprimer * { pointer-events: none; }
+.ph-btn-modifier:hover  { background: #dbeafe; }
+.ph-btn-supprimer:hover { background: #fee2e2; }
+.btn-ajouter-photo:hover { background: var(--bleu-nav-fonce); }
+
+/* ============================================================
+   FORMULAIRE
+   ============================================================ */
+/* .photos-form-col : voir admin_commun.css (mutualisé) */
+.photos-form-vide span { font-size: 40px; }
+
+/* Sans cette règle, .photos-form-vide[hidden] (posé par le JS quand on
+   sélectionne/ajoute une photo) resterait affiché malgré l'attribut natif,
+   à cause du display:flex ci-dessus — même bug que .gal-carte sur la page
+   publique (cf. galerie.css). C'est ça qui empêchait le bloc de disparaître. */
+.photos-form-vide[hidden] {
+  display: none !important;
+}
+
+.photos-form {
+  padding: 24px;
+}
+
+/* ============================================================
+   SAISON — select existante + bloc nouvelle saison
+   ============================================================ */
+.form-saison-nouvelle {
+  background   : #f8fafc;
+  border       : 1px dashed var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  padding      : 12px;
+}
+.form-saison-nouvelle[hidden] { display: none; }
+
+.form-saison-annees {
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+}
+.form-saison-annees input {
+  padding      : 8px 10px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : 14px;
+  width        : 100px;
+}
+.form-saison-annees span {
+  color: var(--gris-texte);
+  font-weight: 700;
+}
+.ph-btn-annuler:hover { background: var(--gris-bordure); }
+.ph-btn-sauver:hover { background: #178a63; }
+
+/* ============================================================
+   PHOTO — IMAGE ACTUELLE + REMPLACEMENT (grille à 2 colonnes)
+   ============================================================ */
+.photo-edit-grille {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 12px;
+}
+
+/* En mode "ajout" (pas d'image actuelle), la zone de dépôt prend toute la largeur.
+   :has() est en repli progressif ; la classe posée par le JS (voir
+   admin_Galerie.js) garantit le même résultat sur les navigateurs plus anciens. */
+.photo-edit-grille:has(#photo-bloc-actuelle[hidden]),
+.photo-edit-grille--pleine-largeur {
+  grid-template-columns: 1fr;
+}
+
+.photo-bloc {
+  display       : flex;
+  flex-direction: column;
+  gap           : 6px;
+}
+
+/* Même bug que .photos-form-vide et .photo-item : display:flex explicite
+   qui empêcherait #photo-bloc-actuelle[hidden] de vraiment se cacher. */
+.photo-bloc[hidden] {
+  display: none !important;
+}
+
+.photo-bloc-label {
+  font-family: var(--font-sous-titre);
+  font-size  : 12px;
+  font-weight: 700;
+  color      : var(--gris-texte);
+}
+
+.photo-actuelle-cadre {
+  height       : 160px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  overflow     : hidden;
+  background   : var(--gris-clair);
+}
+.photo-actuelle-cadre img {
+  width     : 100%;
+  height    : 100%;
+  object-fit: cover;
+}
+
+/* ============================================================
+   UPLOAD PHOTO (zone de dépôt)
+   ============================================================ */
+.photo-upload-zone {
+  position     : relative;
+  border       : 2px dashed var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  padding      : 16px;
+  text-align   : center;
+  cursor       : pointer;
+  transition   : border-color var(--transition), background var(--transition);
+  background   : #fafbfc;
+  height       : 160px;
+  display      : flex;
+  align-items  : center;
+  justify-content: center;
+  overflow     : hidden;
+  box-sizing   : border-box;
+}
+.photo-upload-statut--ok  { color: var(--vert-succes); }
+.photo-upload-statut--err { color: var(--rouge-erreur); }

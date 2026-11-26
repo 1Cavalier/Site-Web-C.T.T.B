@@ -1,0 +1,127 @@
+/* ============================================================
+   admin_reglement.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_reglement.php (tout le reste, partagé avec
+   d'autres pages admin, vit dans admin_commun.css).
+   Charger APRÈS admin_layout.css ET admin_commun.css.
+   ============================================================ */
+
+/* ============================================================
+   1. SÉLECTEUR DE SECTION
+   ============================================================ */
+.reg-section-nav {
+    display       : flex;
+    flex-direction: column;
+    gap           : 6px;
+    margin-bottom : var(--espace-md);
+}
+
+.reg-section-label {
+    font-family: var(--font-sous-titre);
+    font-weight: 600;
+    font-size  : var(--taille-petit);
+    color      : var(--bleu-titre);
+}
+
+.reg-admin-select {
+    padding            : 10px 36px 10px 12px;
+    border             : 1px solid var(--gris-bordure);
+    border-radius      : var(--rayon-sm);
+    font-family        : var(--font-sous-titre);
+    font-size          : 14px;
+    color              : var(--noir-texte);
+    background         : var(--blanc);
+    appearance         : none;
+    -webkit-appearance : none;
+    background-image   : url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat  : no-repeat;
+    background-position: right 10px center;
+    cursor             : pointer;
+    max-width          : 480px;
+    transition         : border-color 0.2s;
+}
+
+/* ============================================================
+   2. LIGNE MÉTA : icône + titre côte à côte
+   ============================================================ */
+
+
+.reg-champ-icone {
+    flex    : 0 0 120px;
+    min-width: 100px;
+}
+
+.cr-input-icone {
+    font-size  : 1.4rem;
+    text-align : center;
+    padding    : 8px 4px;
+    border     : 1px solid var(--gris-bordure);
+    border-radius: var(--rayon-sm);
+    width      : 100%;
+}
+
+.reg-champ-titre { flex: 1; min-width: 200px; }
+
+/* ============================================================
+   3. LISTE DE PARAGRAPHES
+   ============================================================ */
+#liste-paragraphes {
+    display       : flex;
+    flex-direction: column;
+    gap           : var(--espace-xs);
+    margin-bottom : var(--espace-xs);
+}
+
+.reg-para-ligne {
+    display    : flex;
+    align-items: flex-start;
+    gap        : 8px;
+}
+
+.reg-para-num {
+    font-family: var(--font-sous-titre);
+    font-size  : 12px;
+    color      : var(--gris-texte);
+    padding-top: 10px;
+    min-width  : 22px;
+    text-align : right;
+    flex-shrink: 0;
+}
+
+.reg-para-textarea {
+    flex         : 1;
+    min-height   : 80px;
+    resize       : vertical;
+    padding      : 10px 12px;
+    border       : 1px solid var(--gris-bordure);
+    border-radius: var(--rayon-sm);
+    font-family  : var(--font-texte);
+    font-size    : 14px;
+    line-height  : 1.6;
+    transition   : border-color 0.2s;
+}
+
+.reg-para-suppr {
+    padding      : 6px 8px;
+    margin-top   : 6px;
+    background   : none;
+    border       : 1px solid var(--gris-bordure);
+    border-radius: var(--rayon-sm);
+    color        : var(--rouge-erreur);
+    font-size    : 14px;
+    cursor       : pointer;
+    flex-shrink  : 0;
+    transition   : background 0.2s, border-color 0.2s;
+}
+
+.reg-para-suppr:hover {
+    background  : #fee2e2;
+    border-color: var(--rouge-erreur);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+    .reg-ligne-meta { flex-direction: column; }
+    .reg-champ-icone { flex: none; width: 120px; }
+}

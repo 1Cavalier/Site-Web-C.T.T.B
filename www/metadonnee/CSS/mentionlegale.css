@@ -1,0 +1,124 @@
+/* ============================================================
+   mentionlegale.css — Page Mentions Légales CTT Brunoy v2
+   Parti pris : ceci est un document de référence, pas une page
+   marketing. La grille de cartes est abandonnée au profit d'un
+   sommaire ancré (utile sur un texte long) + une colonne d'articles
+   numérotés, séparés par des filets fins.
+   ============================================================ */
+
+/* .ml-main, en-tête (.ml-header/.ml-eyebrow/.ml-titre/.ml-chapo) et
+   .ml-layout : voir metadonnee/CSS/mentions-commun.css */
+
+/* ============================================================
+   3. SOMMAIRE
+   ============================================================ */
+.ml-sommaire {
+  border-left: 2px solid var(--gris-bordure);
+}
+
+@media (min-width: 900px) {
+  .ml-sommaire {
+    position: sticky;
+    top: var(--espace-lg);
+    max-height: calc(100vh - var(--espace-lg) * 2);
+    overflow-y: auto;
+  }
+}
+
+.ml-sommaire-titre {
+  font-family: var(--font-sous-titre);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gris-texte);
+  padding: 0 0 10px 16px;
+}
+
+.ml-sommaire ol {
+  display: flex;
+  flex-direction: column;
+}
+
+.ml-sommaire a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0 7px 16px;
+  margin-left: -2px;
+  border-left: 2px solid transparent;
+  font-family: var(--font-texte);
+  font-size: 14px;
+  color: var(--gris-texte);
+  line-height: 1.4;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.ml-sommaire a:hover {
+  color: var(--bleu-titre);
+}
+
+.ml-sommaire a.active {
+  color: var(--bleu-titre);
+  border-left-color: var(--bleu-bouton);
+  font-weight: 600;
+}
+
+/* .ml-sommaire-num : voir metadonnee/CSS/mentions-commun.css */
+
+.ml-sommaire a.active .ml-sommaire-num {
+  color: var(--bleu-bouton);
+}
+
+/* Sommaire mobile : barre horizontale scrollable, pas de sticky sidebar */
+@media (max-width: 899px) {
+  .ml-sommaire {
+    border-left: none;
+    border-bottom: 1px solid var(--gris-bordure);
+    padding-bottom: var(--espace-sm);
+  }
+
+  .ml-sommaire-titre {
+    padding-left: 0;
+  }
+
+  .ml-sommaire ol {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+    scrollbar-width: thin;
+  }
+
+  .ml-sommaire a {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 12px;
+    margin-left: 0;
+    border-left: none;
+    border-radius: var(--rayon-sm);
+    background: var(--gris-clair);
+  }
+
+  .ml-sommaire a.active {
+    background: var(--bleu-titre);
+    color: var(--blanc);
+    border-left: none;
+  }
+
+  .ml-sommaire a.active .ml-sommaire-num {
+    color: var(--blanc);
+  }
+}
+
+/* ============================================================
+   4. ARTICLES
+   .ml-articles, .ml-article (+ :first-child), .ml-art-eyebrow,
+   .ml-article h2/p/a, .ml-liste-coordonnees : voir mentions-commun.css
+   ============================================================ */
+
+/* ============================================================
+   5. ACCESSIBILITÉ
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .ml-sommaire { scroll-behavior: auto; }
+}

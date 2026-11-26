@@ -1,0 +1,13 @@
+/* ============================================================
+   admin_calendrier_textes.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_calendrier.php.
+
+   Cette page n'a que 3 champs simples (titre + intro + note) : tout
+   ce dont elle a besoin (.cr-champ, .cr-layout, .cr-apercu,
+   .cr-barre-enregistrer, boutons, modale, toast) vit déjà dans
+   admin_commun.css. Fichier volontairement vide de règles pour
+   l'instant, gardé pour respecter la convention "1 CSS par page
+   Page/textes_X.php" et pouvoir y ajouter des ajustements propres à
+   cette page sans toucher au commun. (Même logique que
+   admin_galerie_textes.css.)
+   ============================================================ */

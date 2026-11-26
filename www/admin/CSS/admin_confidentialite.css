@@ -1,0 +1,40 @@
+/* ============================================================
+   admin_confidentialite.css — Page admin Politique de confidentialité
+   Ne redéfinit ni boutons, ni modale, ni toast, ni onglets, ni la
+   mise en page 2 colonnes (tout vient de admin_commun.css).
+   Uniquement de légers réglages propres à cette page.
+   ============================================================ */
+
+.cr-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: var(--espace-sm);
+  border-bottom: 1px solid var(--gris-bordure);
+}
+
+.cr-champ label {
+  font-weight: 600;
+  color: var(--bleu-titre);
+  font-size: var(--taille-petit);
+}
+
+.cr-aide {
+  font-size: 12px;
+  color: var(--gris-texte);
+}
+
+.cr-champ textarea,
+.cr-champ input[type="email"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-family: var(--font-texte);
+  font-size: var(--taille-petit);
+  resize: vertical;
+}
+
+.cr-btn-valider {
+  align-self: flex-start;
+}

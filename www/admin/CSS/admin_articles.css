@@ -1,0 +1,187 @@
+/* ============================================================
+   admin_articles.css — UNIQUEMENT le CSS propre à admin/articles.php
+   (Gestion des ARTICLES). Repris de admin_evenements_gestion.css
+   (même structure liste + formulaire + blocs), avec en plus l'upload
+   d'image scopé À CHAQUE bloc (plusieurs zones d'upload possibles
+   sur la même page, une par bloc image).
+   Charger APRÈS admin_layout.css ET admin_commun.css.
+   ============================================================ */
+
+.articles-admin-layout {
+  padding      : 20px !important;
+  box-sizing   : border-box;
+  overflow-y   : auto;
+  height       : calc(100vh - 72px);
+}
+
+.articles-grille-header {
+  display        : flex;
+  align-items    : center;
+  gap            : 12px;
+  margin-bottom  : 14px;
+}
+.articles-grille-header h2 {
+  font-family: var(--font-sous-titre);
+  font-size  : 17px;
+  font-weight: 700;
+  color      : var(--bleu-titre);
+}
+.articles-grille-header .btn-ajouter-annonce {
+  margin-left: auto;
+  margin-top : 0;
+}
+
+.articles-grille-admin {
+  display              : grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap                   : 14px;
+  max-height            : 420px;
+  overflow-y            : auto;
+  padding               : 4px;
+  margin-bottom         : 20px;
+}
+.articles-grille-admin::-webkit-scrollbar { width: 8px; }
+.articles-grille-admin::-webkit-scrollbar-thumb:hover { background: var(--bleu-nav-clair); }
+
+.article-carte-admin {
+  position     : relative;
+  display      : flex;
+  flex-direction: column;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  overflow     : hidden;
+  cursor       : pointer;
+  background   : var(--blanc);
+  transition   : all var(--transition);
+}
+.article-carte-admin:hover  { border-color: var(--bleu-nav-clair); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.article-carte-admin--actif { outline: 2px solid var(--bleu-bouton); outline-offset: -2px; }
+
+.article-carte-admin-image {
+  width     : 100%;
+  height    : 80px;
+  object-fit: cover;
+  display   : block;
+  background: var(--gris-clair);
+}
+
+.article-carte-admin-actions {
+  position: absolute;
+  top     : 6px;
+  right   : 6px;
+  display : flex;
+  gap     : 4px;
+}
+.article-carte-admin-actions button {
+  background   : rgba(255,255,255,.9);
+  border       : none;
+  border-radius: 4px;
+  width        : 26px;
+  height       : 26px;
+  font-size    : 13px;
+  cursor       : pointer;
+}
+.article-carte-admin-actions button * { pointer-events: none; }
+.article-carte-admin-actions .an-btn-modifier:hover  { background: #dbeafe; }
+.article-carte-admin-actions .an-btn-supprimer:hover { background: #fee2e2; }
+
+.article-carte-admin-corps {
+  padding       : 8px 10px 10px;
+  display       : flex;
+  flex-direction: column;
+  gap           : 3px;
+}
+.article-carte-admin-badge {
+  font-family: var(--font-sous-titre);
+  font-size  : 10px;
+  font-weight: 700;
+  color      : var(--bleu-bouton);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.article-carte-admin-titre {
+  font-family  : var(--font-sous-titre);
+  font-size    : 12.5px;
+  font-weight  : 700;
+  color        : var(--bleu-titre);
+  line-height  : 1.3;
+  display      : -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow     : hidden;
+}
+
+/* Formulaire pleine largeur (plus de colonne dédiée) */
+.annonces-form-vide {
+  border       : 1px dashed var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  padding      : 40px 0;
+}
+.annonces-form {
+  background   : var(--blanc);
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-md);
+  padding      : 24px;
+}
+
+/* ============================================================
+   COLONNE LISTE
+   .annonces-liste (base) : voir admin_commun.css (mutualisé)
+   ============================================================ */
+
+.annonces-liste::-webkit-scrollbar { width: 8px; }
+.annonces-liste::-webkit-scrollbar-thumb:hover { background: var(--bleu-nav-clair); }
+.annonce-item:hover  { border-color: var(--bleu-nav-clair); }
+.an-btn-modifier *, .an-btn-supprimer * { pointer-events: none; }
+.an-btn-modifier:hover  { background: #dbeafe; }
+.an-btn-supprimer:hover { background: #fee2e2; }
+.btn-ajouter-annonce:hover { background: var(--bleu-nav-fonce); }
+
+/* ============================================================
+   COLONNE FORMULAIRE
+   ============================================================ */
+
+.annonces-form-vide[hidden] { display: none; }
+.annonces-form-vide span { font-size: 40px; }
+
+.annonces-form { padding: 24px; }
+.an-btn-annuler:hover { background: var(--gris-bordure); }
+.an-btn-sauver:hover { background: #178a63; }
+
+/* ============================================================
+   BLOCS DE CONTENU (texte / tableau / lien), ordre libre
+   ============================================================ */
+
+.bloc-lien-libelle { margin-bottom: 0; }
+.btn-retirer-ligne:hover, .bloc-retirer:hover { background: #fee2e2; }
+.btn-ajouter-ligne:hover { background: #f0f7ff; }
+
+/* Sélecteur "+ Nouvelle partie" : texte / tableau / lien */
+
+.btn-choix-bloc:hover { background: #eef5ff; }
+
+/* ============================================================
+   TABLEAU (à l'intérieur d'un bloc-carte de type tableau)
+   ============================================================ */
+
+
+.tableau-apercu { overflow-x: auto; }
+
+/* ============================================================
+   UPLOAD IMAGE ANNONCE
+   ============================================================ */
+
+.image-upload-statut--ok  { color: var(--vert-succes); }
+.image-upload-statut--err { color: var(--rouge-erreur); }
+.btn-retirer-image:hover { background: #fee2e2; }
+
+.bloc-carte-corps .image-upload-zone { height: 110px; }
+.bloc-carte-corps .bloc-image-legende {
+  width        : 100%;
+  margin-top   : 8px;
+  padding      : 8px 10px;
+  border       : 1px solid var(--gris-bordure);
+  border-radius: var(--rayon-sm);
+  font-size    : 13px;
+  font-family  : inherit;
+  box-sizing   : border-box;
+}

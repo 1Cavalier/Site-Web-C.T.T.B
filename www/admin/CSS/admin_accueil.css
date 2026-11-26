@@ -1,0 +1,43 @@
+/* ============================================================
+   admin_accueil.css — UNIQUEMENT le CSS propre à
+   admin/Page/textes_accueil.php (tout le reste, partagé avec
+   d'autres pages admin, vit dans admin_commun.css).
+   Charger APRÈS admin_layout.css ET admin_commun.css.
+   ============================================================ */
+
+/* ============================================================
+   GROUPES "CARTE DE PRÉSENTATION" (titre + texte), en grille
+   (.cr-carte-groupe et sa famille vivent dans admin_commun.css,
+   partagées avec textes_inscription.php)
+   ============================================================ */
+.cr-grid-3 {
+  display              : grid;
+  grid-template-columns: 1fr;
+  gap                  : var(--espace-sm);
+  align-items          : start;
+  margin-bottom        : var(--espace-md);
+}
+
+/* Bouton "+ Ajouter un paragraphe" affiché comme une case de la
+   grille, toujours en dernière position. */
+.cr-grid-add-carte {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  text-align     : center;
+  min-height     : 60px;
+  background     : var(--gris-clair);
+  border         : 2px dashed var(--gris-bordure);
+  border-radius  : var(--rayon-md);
+  font-family    : var(--font-sous-titre);
+  font-size      : 13px;
+  font-weight    : 600;
+  line-height    : 1.4;
+  color          : var(--bleu-bouton);
+  cursor         : pointer;
+  transition     : background var(--transition), border-color var(--transition);
+}
+.cr-grid-add-carte:hover {
+  background  : var(--gris-bordure);
+  border-color: var(--bleu-bouton);
+}
